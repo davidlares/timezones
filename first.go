@@ -2,10 +2,10 @@ package main
 
 import (
   "encoding/json"
-  "fmt"
-  "log"
   "net/http"
   "time"
+  "fmt"
+  "log"
 )
 
 // convertion struct (format)

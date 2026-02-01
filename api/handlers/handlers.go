@@ -1,10 +1,10 @@
-package handlers 
+package handlers
 
 import (
- "encoding/json"
- "net/http"
- "github.com/gorilla/mux"
- "davidlares/timezone/api/repository"
+  "davidlares/timezone/api/repository"
+  "github.com/gorilla/mux"
+  "encoding/json"
+  "net/http"
 )
 
 type Handlers struct {
@@ -115,7 +115,7 @@ func (h *Handlers) Update(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// handling errors
-	err = h.Repo.Update(tz, tzc) 
+	err = h.Repo.Update(tz, tzc)
 	if err != nil {
 		error500(w, err)
 		return

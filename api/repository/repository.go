@@ -1,9 +1,9 @@
 package repository
 
 import (
-	"log"
-	"github.com/globalsign/mgo"
 	"github.com/globalsign/mgo/bson"
+	"github.com/globalsign/mgo"
+	"log"
 )
 
 // format
@@ -14,9 +14,9 @@ type TZConvertion struct {
 
 // string connection Object
 type Repository struct {
-	dbSession *mgo.Session 
-	dbServer string 
-	dbDatabase string 
+	dbSession *mgo.Session
+	dbServer string
+	dbDatabase string
 	dbCollection string
 }
 
@@ -74,7 +74,7 @@ func (repo *Repository) Insert(tzc TZConvertion) error {
 	defer dbSession.Close()
 	coll := dbSession.DB(repo.dbDatabase).C(repo.dbCollection)
 	err := coll.Insert(&tzc)
-	return err 
+	return err
 }
 
 func (repo *Repository) Delete(tzc TZConvertion) error {

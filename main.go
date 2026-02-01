@@ -1,10 +1,10 @@
-package main 
+package main
 
 import (
+	"github.com/globalsign/mgo"
 	"encoding/json"
 	"io/ioutil"
 	"log"
-	"github.com/globalsign/mgo"
 )
 
 type timeZoneConvertion struct {
@@ -22,7 +22,7 @@ func main() {
 	if err != nil {
 		log.Fatal("Couldn't connect to Mongo")
 	}
-	
+
 	// setting up the database
 	db := client.DB("timezones")
 	err = db.DropDatabase()
@@ -32,14 +32,14 @@ func main() {
 
 	// setting up the collection
 	coll := db.C("timezones")
-	// reading file 
+	// reading file
 	data, err := ioutil.ReadFile("timezones.json")
 	if err != nil {
 		log.Fatal("Couldn't open file")
 	}
 
 	// timezones
-	var timeZones tzs 
+	var timeZones tzs
 	err = json.Unmarshal(data, &timeZones)
 	if err != nil {
 		log.Fatal("Couldn't unmarshall JSON")
